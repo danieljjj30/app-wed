@@ -1,0 +1,686 @@
+/* style.css */
+
+/* Variables CSS para facilitar la gestión del tema */
+:root {
+    --primary-color: #5E35B1; /* Púrpura oscuro */
+    --secondary-color: #7C4DFF; /* Púrpura más claro para acciones */
+    --accent-color: #00BCD4; /* Cian para elementos destacados */
+    --background-color: #F4F6F9; /* Fondo claro de fallback */
+    --text-color: #000000; /* Texto oscuro principal */
+    --text-light-color: #000000; /* Texto secundario */
+    --card-base-color: #fff3f3; /* Fondo de tarjetas */
+    --border-color: #E0E0E0; /* Bordes sutiles */
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --success-color: #4CAF50; /* Verde para éxito/activa */
+    --error-color: #F44336; /* Rojo para error/eliminar */
+}
+
+/* Base Global */
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    /* --- FONDO DE PANTALLA --- */
+    background-color: #E6EAF0;
+    background-image: url('background-azul.jpeg'); 
+    background-size: cover;
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+/* Header */
+#app-header {
+    background-color: var(--primary-color);
+    color: var(--card-base-color);
+    padding: 15px 0;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 4px var(--shadow-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#header-title {
+    margin: 0;
+    font-size: 1.2em;
+    font-weight: 500;
+    flex-grow: 1;
+    text-align: center;
+}
+
+#back-button.hidden {
+    display: none;
+}
+
+.header-icon {
+    font-size: 24px;
+    cursor: pointer;
+    padding: 0 15px;
+}
+
+/* Main Content */
+#app-content {
+    padding: 0 15px 80px 15px; /* Padding inferior para dejar espacio a la nav bar */
+}
+
+.app-view {
+    display: none;
+    padding-top: 15px;
+}
+
+.app-view.active {
+    display: block;
+}
+
+.view-title {
+    font-size: 1.5em;
+    color: var(--text-color);
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+/* Cards Generales */
+.card {
+    background-color: var(--card-base-color);
+    border-radius: 12px;
+    box-shadow: 0 4px 8px var(--shadow-color);
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+/* Dashboard Styles */
+.user-profile {
+    text-align: center;
+    padding: 25px 20px;
+    margin-top: 10px;
+}
+
+#profile-picture {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--secondary-color);
+    margin-bottom: 10px;
+}
+
+.profile-name {
+    margin: 5px 0 0;
+    font-size: 1.4em;
+    color: var(--text-color);
+}
+
+.profile-role {
+    margin: 0;
+    font-size: 0.9em;
+    color: var(--text-light-color);
+}
+
+.dashboard-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.metric-card {
+    text-align: center;
+    padding: 15px;
+}
+
+.metric-card h3 {
+    font-size: 2.2em;
+    color: var(--primary-color);
+    margin: 5px 0;
+}
+
+.metric-card p {
+    font-size: 0.9em;
+    color: var(--text-light-color);
+    margin: 0;
+}
+
+.metric-icon {
+    font-size: 30px;
+    color: var(--secondary-color);
+}
+
+/* List Items (Clases, Estudiantes) */
+.list-container {
+    margin-top: 15px;
+}
+
+.list-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+.list-item-icon {
+    font-size: 28px;
+    color: var(--primary-color);
+    margin-right: 15px;
+    flex-shrink: 0;
+}
+
+.list-item-content {
+    flex-grow: 1;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.list-item-content h4 {
+    margin: 0;
+    font-size: 1.1em;
+    color: var(--text-color);
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.list-item-content p {
+    margin: 3px 0 0;
+    font-size: 0.85em;
+    color: var(--text-light-color);
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+/* Acciones en List Item */
+.class-item-actions {
+    display: flex;
+    gap: 5px;
+    flex-shrink: 0;
+}
+
+.edit-icon, .delete-icon {
+    font-size: 20px;
+    padding: 5px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.edit-icon {
+    color: var(--accent-color);
+}
+
+.delete-icon {
+    color: var(--error-color);
+}
+
+/* Class Detail View */
+.class-detail-header {
+    text-align: center;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.filter-container {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.filter-container label {
+    font-size: 0.9em;
+    color: var(--text-color);
+}
+
+.filter-container select {
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    font-size: 0.9em;
+    flex-grow: 1;
+}
+
+/* Student List Item (in detail view) */
+.student-list-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    margin-bottom: 10px;
+}
+
+.student-number-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: var(--secondary-color);
+    color: var(--card-base-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 1em;
+    margin-right: 15px;
+    flex-shrink: 0;
+}
+
+.attendance-check {
+    color: var(--success-color);
+    font-size: 32px;
+    cursor: pointer;
+    padding: 5px;
+    transition: opacity 0.2s;
+    flex-shrink: 0;
+}
+
+/* Estado Vacío */
+.empty-state {
+    text-align: center;
+    color: var(--text-light-color);
+    font-style: italic;
+    padding: 20px;
+}
+
+/* Estilos específicos para Reportes */
+.class-report-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 15px;
+    cursor: pointer;
+}
+
+.expand-icon {
+    font-size: 24px;
+    color: var(--text-light-color);
+    margin-left: auto;
+    transition: transform 0.3s;
+}
+
+.report-details {
+    width: 100%;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border-color);
+    margin-top: 10px;
+}
+
+.report-details.hidden {
+    display: none;
+}
+
+.report-details h5 {
+    margin-top: 0;
+    margin-bottom: 5px;
+    color: var(--text-color);
+    font-size: 1em;
+}
+
+.report-details ol {
+    padding-left: 20px;
+    margin: 0;
+    list-style-type: decimal;
+}
+
+.report-details li {
+    font-size: 0.9em;
+    color: var(--text-light-color);
+    padding: 2px 0;
+}
+
+/* Navegación Inferior */
+#bottom-nav {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--card-base-color);
+    box-shadow: 0 -2px 5px var(--shadow-color);
+    height: 60px;
+    z-index: 100;
+}
+
+.nav-item {
+    text-align: center;
+    flex-grow: 1;
+    padding: 5px 0;
+    cursor: pointer;
+    color: var(--text-light-color);
+    transition: color 0.3s;
+}
+
+.nav-item.active {
+    color: var(--primary-color);
+}
+
+.nav-item .material-icons {
+    font-size: 24px;
+    margin-bottom: 2px;
+}
+
+.nav-item p {
+    font-size: 0.7em;
+    margin: 0;
+}
+
+/* FAB - Floating Action Button */
+.fab-container {
+    position: fixed;
+    right: 20px;
+    bottom: 80px; /* Ajustado para estar encima de la nav bar */
+    z-index: 101;
+}
+
+.fab {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: none;
+    color: var(--card-base-color);
+    font-size: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s, background-color 0.3s;
+}
+
+.fab.primary {
+    background-color: var(--primary-color);
+}
+
+.fab-options {
+    position: absolute;
+    bottom: 66px; /* Posicionado sobre el FAB principal */
+    right: 0;
+    width: 250px;
+    background-color: var(--card-base-color);
+    border-radius: 8px;
+    box-shadow: 0 2px 5px var(--shadow-color);
+    padding: 10px;
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+.fab-options.hidden {
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none; /* Deshabilita clics cuando está oculto */
+}
+
+.fab-option {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    cursor: pointer;
+    color: var(--text-color);
+    border-radius: 5px;
+    transition: background-color 0.2s;
+}
+
+.fab-option:hover {
+    background-color: var(--background-color);
+}
+
+.fab-option .material-icons {
+    margin-right: 10px;
+    color: var(--secondary-color);
+}
+
+.fab-option p {
+    margin: 0;
+    font-size: 0.9em;
+}
+
+/* Modals */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+.modal.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-content {
+    width: 90%;
+    max-width: 400px;
+    padding: 25px;
+    transform: translateY(-50px);
+    transition: transform 0.3s;
+}
+
+.modal.active .modal-content {
+    transform: translateY(0);
+}
+
+.modal-title {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 1.3em;
+    color: var(--primary-color);
+    text-align: center;
+}
+
+.modal-content label {
+    display: block;
+    margin-top: 10px;
+    margin-bottom: 5px;
+    font-size: 0.9em;
+    color: var(--text-color);
+    font-weight: bold;
+}
+
+.modal-content input[type="text"],
+.modal-content input[type="date"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1em;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.button.primary {
+    background-color: var(--secondary-color);
+    color: var(--card-base-color);
+}
+
+.button.secondary {
+    background-color: var(--background-color);
+    color: var(--text-light-color);
+}
+
+.enroll-text {
+    margin-top: 15px;
+    margin-bottom: 10px;
+    font-size: 0.9em;
+    font-weight: bold;
+    color: var(--text-color);
+}
+
+.enroll-class-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.enroll-class-item input[type="checkbox"] {
+    margin-right: 10px;
+    transform: scale(1.2);
+}
+
+.enroll-class-item label {
+    margin: 0;
+    font-weight: normal;
+    font-size: 1em;
+}
+
+/* Media Queries para pantallas más grandes */
+@media (min-width: 600px) {
+    #app-content {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    #app-header {
+        justify-content: center;
+    }
+}
+
+/* style.css (ADICIÓN PARA INSCRIPCIÓN POR SECCIÓN Y AJUSTES) */
+
+/* Contenedor de inscripción por sección */
+.enroll-by-section-container {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-left: 5px solid var(--secondary-color);
+}
+
+.enroll-by-section-container h4 {
+    margin-top: 0;
+    font-size: 1.1em;
+    color: var(--primary-color);
+}
+
+.enroll-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+#enroll-section-select {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    font-size: 0.9em;
+    flex-grow: 1;
+}
+
+/* ** MODIFICACIÓN DEL BOTÓN INSCRIPCIÓN DE SECCIÓN ** */
+.enroll-btn {
+    padding: 10px 15px;
+    white-space: nowrap; 
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    /* Estilos de botón para consistencia visual */
+    border: none; 
+    border-radius: 8px; 
+    font-weight: bold; 
+    cursor: pointer;
+    transition: opacity 0.2s;
+    background-color: var(--secondary-color); /* Color primario/secundario de la app */
+    color: var(--card-base-color); 
+}
+
+/* Estilo para botón deshabilitado */
+.enroll-btn:disabled {
+    background-color: var(--border-color);
+    color: var(--text-light-color);
+    cursor: not-allowed;
+}
+
+/* Ajuste del filtro de sección */
+.filter-container {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 10px;
+}
+
+.filter-container select {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    font-size: 1em;
+    margin-top: 5px;
+}
+
+/* Otros estilos para la vista de detalle */
+#class-detail-students-list {
+    margin-top: 10px; 
+}
+
+/* Estilos de íconos de acción en lista */
+.edit-icon, .delete-icon {
+    font-size: 24px;
+    cursor: pointer;
+    margin-left: 10px;
+    flex-shrink: 0;
+    padding: 5px;
+}
+.edit-icon { color: var(--accent-color); }
+.delete-icon { color: var(--error-color); }
+
+/* Estilos para el ícono de participación */
+.attendance-check {
+    color: var(--success-color);
+    font-size: 32px;
+    cursor: pointer;
+    padding: 5px;
+    transition: opacity 0.2s;
+    flex-shrink: 0;
+}
+
+/* style.css (ADICIÓN PARA AJUSTE MÓVIL EN INSCRIPCIÓN DE SECCIÓN) */
+@media (max-width: 450px) {
+    
+    .enroll-actions {
+        /* Aseguramos que los elementos se distribuyan bien */
+        gap: 8px;
+    }
+
+    #enroll-section-select {
+        /* Reducir el padding y fuente del select */
+        padding: 8px;
+        font-size: 0.85em;
+    }
+    
+    .enroll-btn {
+        /* Ajuste crucial: Menos padding y fuente más pequeña */
+        padding: 8px 12px;
+        font-size: 0.9em;
+    }
+}
+
+/* Regla para el icono de Editar/Participación inline (Necesario por el app.js corregido) */
+.edit-icon-inline {
+    font-size: 24px; 
+    padding: 5px; 
+    color: var(--accent-color);
+    cursor: pointer;
+    flex-shrink: 0;
+}

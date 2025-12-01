@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Inicial - Gestión de Clases y Estudiantes (Offline)</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+
+    <header id="app-header">
+        <span id="back-button" class="material-icons header-icon hidden">arrow_back</span>
+        <h1 id="header-title">Portal Inicial</h1>
+    </header>
+
+    <main id="app-content">
+
+        <section id="dashboard-view" class="app-view active">
+            <div id="user-profile-card" class="card user-profile">
+                <div class="profile-header">
+                    <img id="profile-picture" src="profile-arturo.jpeg" alt="Foto de Perfil de Arturo Pérez">
+                    <h2 class="profile-name">Arturo Pérez</h2>
+                    <p class="profile-role">Administrador / Profesor</p>
+                </div>
+            </div>
+
+            <h2 class="view-title" style="margin-top: 20px;">Valores Generales</h2>
+            <div class="dashboard-metrics">
+                <div class="metric-card card">
+                    <span class="material-icons metric-icon">school</span>
+                    <h3 id="active-classes-count">0</h3>
+                    <p>Clases Activas</p>
+                </div>
+                <div class="metric-card card">
+                    <span class="material-icons metric-icon">group</span>
+                    <h3 id="total-students-count">0</h3>
+                    <p>Total Estudiantes</p>
+                </div>
+                <div class="metric-card card">
+                    <span class="material-icons metric-icon">menu_book</span>
+                    <h3 id="total-classes-count">0</h3>
+                    <p>Total Clases</p>
+                </div>
+                <div class="metric-card card">
+                    <span class="material-icons metric-icon">thumb_up</span>
+                    <h3 id="total-participations-count">0</h3>
+                    <p>Participaciones</p>
+                </div>
+            </div>
+
+            <h3 class="view-title" id="dashboard-active-classes-label" style="margin-top: 20px;">Clases Activas (0)</h3>
+            <div id="dashboard-active-classes-list" class="list-container">
+                <p class="empty-state">No hay clases activas actualmente.</p>
+            </div>
+        </section>
+
+
+        <section id="classes-view" class="app-view">
+            <h2 class="view-title">Gestión de Clases</h2>
+            <div id="classes-list" class="list-container">
+                <p class="empty-state">No hay clases registradas.</p>
+            </div>
+        </section>
+
+
+        <section id="class-detail-view" class="app-view">
+            <div class="class-detail-header card">
+                <h2 id="class-detail-title">Nombre de la Clase</h2>
+            </div>
+            
+            <div class="enroll-by-section-container card">
+                <h4>Inscribir Estudiantes por Sección</h4>
+                <div class="enroll-actions">
+                    <select id="enroll-section-select">
+                        <option value="">-- Seleccione una Sección --</option>
+                        </select>
+                    <button id="enroll-by-section-btn" class="button primary enroll-btn" disabled>
+                        <span class="material-icons">group_add</span>
+                        Inscribir </button>
+                </div>
+            </div>
+            <h3 class="view-title">Estudiantes Inscritos</h3>
+            <select id="section-filter" style="display: none;"></select>
+
+            <div id="class-detail-students-list" class="list-container">
+                <p class="empty-state">No hay estudiantes inscritos en esta clase.</p>
+            </div>
+        </section>
+
+
+        <section id="students-view" class="app-view">
+            <h2 class="view-title">Gestión de Estudiantes</h2>
+            <div id="students-list" class="list-container">
+                <p class="empty-state">No hay estudiantes registrados.</p>
+            </div>
+        </section>
+
+
+        <section id="reports-view" class="app-view">
+            <h2 class="view-title">Reportes de Clases</h2>
+            <div id="reports-list" class="list-container">
+                <p class="empty-state">No hay clases registradas para generar reportes.</p>
+            </div>
+        </section>
+
+
+    </main>
+
+    <nav id="bottom-nav">
+        <div class="nav-item active" data-view="dashboard-view">
+            <span class="material-icons">home</span>
+            <p>Inicio</p>
+        </div>
+        <div class="nav-item" data-view="classes-view">
+            <span class="material-icons">menu_book</span>
+            <p>Clases</p>
+        </div>
+        <div class="nav-item" data-view="students-view">
+            <span class="material-icons">group</span>
+            <p>Estudiantes</p>
+        </div>
+        <div class="nav-item" data-view="reports-view">
+            <span class="material-icons">bar_chart</span>
+            <p>Reportes</p>
+        </div>
+    </nav>
+    
+    <div class="fab-container" style="bottom: 70px;">
+        <div id="fab-options" class="fab-options hidden">
+            <div id="add-class-fab-option" class="fab-option">
+                <span class="material-icons">bookmark_add</span>
+                <p>Añadir Nueva Clase</p>
+            </div>
+            <div id="add-student-fab-option" class="fab-option">
+                <span class="material-icons">person_add</span>
+                <p>Añadir Nuevo Estudiante</p>
+            </div>
+        </div>
+        <button id="main-fab" class="fab primary" title="Añadir">
+            <span class="material-icons">add</span>
+        </button>
+    </div>
+
+    <div id="class-modal" class="modal">
+        <div class="modal-content card">
+            <h3 class="modal-title" id="class-modal-title">Añadir Nueva Clase</h3>
+            <label for="class-name">Nombre de la Clase</label>
+            <input type="text" id="class-name" placeholder="Ej: Matemáticas">
+            <label for="class-code">Código de la Clase (Ej: PROG...)</label>
+            <input type="text" id="class-code" placeholder="Ej: 101-A">
+            <label for="class-start-date">Fecha de Inicio:</label>
+            <input type="date" id="class-start-date">
+            <label for="class-end-date">Fecha de Fin:</label>
+            <input type="date" id="class-end-date">
+            <div class="modal-actions">
+                <button id="cancel-class-btn" class="button secondary">Cancelar</button>
+                <button id="save-class-btn" class="button primary">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="student-modal" class="modal">
+        <div class="modal-content card">
+            <h3 class="modal-title" id="student-modal-title">Añadir Nuevo Estudiante</h3>
+            <label for="student-name">Nombre del Estudiante</label>
+            <input type="text" id="student-name" placeholder="Ej: Juan Pérez">
+            <label for="student-section">Sección</label>
+            <input type="text" id="student-section" placeholder="Ej: Sección 11">
+            
+            <div id="enroll-classes-list">
+                <p class="enroll-text">Los estudiantes se inscriben a clases desde la vista de detalle de cada clase, usando la opción "Inscribir por Sección".</p>
+            </div>
+
+            <div class="modal-actions">
+                <button id="cancel-student-btn" class="button secondary">Cancelar</button>
+                <button id="save-student-btn" class="button primary">Guardar</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+    <script src="sw.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "name": "Gestor de Clases Offline",
+  "short_name": "GestorClases",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#F8F8F8",
+  "theme_color": "#5E35B1",
+  "description": "Aplicación de gestión de clases y estudiantes sin conexión a internet.",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
